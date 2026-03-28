@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>MyLife Manager - Home</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="header-container">
+        <h1>📊 MyLife Manager</h1>
+        <!-- MENU DESKTOP -->
+        <nav>
+          <ul>
+            <li><a href="index.html">🏠 Home</a></li>
+            <li><a href="spese.html">💰 Spese</a></li>
+            <li><a href="task.html">📋 Task</a></li>
+            <li><a href="aggiungi.html">➕ Aggiungi</a></li>
+            <li><a href="#" onclick="logout()">🚪 Logout</a></li>
+          </ul>
+        </nav>
+        <!-- BOTTONE HAMBURGER -->
+        <div class="menu-hamburger">
+          <div class="hamburger-line"></div>
+          <div class="hamburger-line"></div>
+          <div class="hamburger-line"></div>
+        </div>
+      </div>
+      <!-- MENU MOBILE CHE SI APRE -->
+      <nav class="mobile-menu">
+        <ul>
+          <li><a href="index.html">🏠 Home</a></li>
+          <li><a href="spese.html">💰 Spese</a></li>
+          <li><a href="task.html">📋 Task</a></li>
+          <li><a href="aggiungi.html">➕ Aggiungi</a></li>
+          <li><a href="#" onclick="logout()">🚪 Logout</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <!--SEZIONE BENVENUTO-->
+      <section class="sezione-benvenuto">
+        <div class="benvenuto-header">
+          <div class="benvenuto-info">
+            <!--saluto personalizzato-->
+            <h2>👋 Benvenuto!</h2>
+            <p style="margin:0">Gestisci la tua vita con semplicità ed efficacia</p>
+          </div>
+          <div class="benvenuto-actions">
+            <button id="profiloBtn" class="btn-profilo">
+              <span class="btn-text">👤Il mio profilo</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!--SEZIONE PROFILO (NASCOSTA)-->
+      <section id="profiloSection" style="display: none;">
+        <h2>Il Mio Profilo</h2>
+        <!--Informazioni personali-->
+        <div class="info-personali">
+          <h3>Informazioni Personali</h3>
+          <div class="info-item">
+            <span>Nome:</span>
+            <span id="nomeUtente">Caricamento...</span>
+          </div>
+          <div class="info-item">
+            <span>Email:</span>
+            <span id="emailUtente">Caricamento...</span>
+          </div>
+          <div class="info-item">
+            <span>Membro dal:</span>
+            <span id="dataRegistrazione">Caricamento...</span>
+          </div>
+        </div>
+        <div class="form-profilo-container">
+          <!--form modifica nome-->
+          <div class="form-profilo">
+            <h4>Cambia Nome</h4>
+            <form id="formModificaNome">
+              <label class="labelM">Nuovo Nome:</label>
+              <input type="text" id=nuovoNome class="inputM" required minlength="2" maxlength="100" placeholder="Inserisci il nuovo nome">
+              <button class="btn-principale" type="submit">Aggiorna Nome</button>
+            </form>
+          </div>
+          
+          <!--form modifica password-->
+          <div class="form-profilo">
+            <h4>Cambia Password</h4>
+            <form id="formModificaPassword">
+              <label class="labelM">
+                <span>Password attuale</span>
+              </label>
+              <div class="password-wrapper">
+                <input type="password" name="password" id="passwordAttuale" class="inputM" placeholder="Crea una password sicura" required>
+                <button type="button" class="pulsante-password" onclick="visibilitaPassword(document.getElementById('passwordAttuale'), this)">
+                  <span>👁️</span>
+                </button>
+              </div>
+              <label class="labelM">
+                <span>Nuova password</span>
+              </label>
+              <div class="password-wrapper">
+                <input type="password" name="password" id="nuovaPassword" class="inputM" placeholder="Crea una password sicura" required>
+                <button type="button" class="pulsante-password" onclick="visibilitaPassword(document.getElementById('nuovaPassword'), this)">
+                  <span>👁️</span>
+                </button>
+              </div>
+              <label class="labelM">
+                <span>Conferma password</span>
+              </label>
+              <div class="password-wrapper">
+                <input type="password" name="password" id="confermaNuovaPassword" class="inputM" placeholder="Crea una password sicura" required>
+                <button type="button" class="pulsante-password" onclick="visibilitaPassword(document.getElementById('confermaNuovaPassword'), this)">
+                  <span>👁️</span>
+                </button>
+              </div>
+              <button class="btn-principale" type="submit">Aggiorna Password</button>
+            </form>
+          </div>
+        </div>
+        
+        <!--AZIONI ACCOUNT-->
+        <div class="form-profilo">
+          <h4>⚙️ Azioni Account</h4>
+          <!--elimina account-->
+          <div class="zona-pericolosa">
+            <h5>⚠️ Zona Pericolosa</h5>
+            <p>Azione irreversibile che elimina permanentemente il tuo account.</p>
+            <button id="eliminaAccountBtn" class="btn-elimina">
+              ⚠️ Elimina Account
+            </button>
+          </div>
+          <button id="chiudiProfiloBtn" class="btn-principale">✖️ Chiudi profilo</button>
+        </div>
+      </section>
+
+      <!--DASHBOARD PRINCIPALE-->
+      <section class="dashboard-principale">
+        <!--riepilogo spese del mese corrente-->
+        <div class="riepilogo-finanziario">
+          <h3>💰 Situazione Finanziaria</h3>
+          <div class="riepilogo-cards">
+            <!--entrate mensili-->
+            <div class="card-stat">
+              <div>
+                <div class="card-label">💰Entrate del Mese</div>
+                <div class="card-value" id="entrateHome">+€0.00</div>
+              </div>
+            </div>
+            <!--uscite mensili-->
+            <div class="card-stat">
+              <div>
+                <div class="card-label">💸Uscite del Mese</div>
+                <div class="card-value" id="usciteHome">-€0.00</div>
+              </div>
+            </div>
+            <!--saldo mensile con colore dinamico-->
+            <div class="card-stat">
+              <div>
+                <div class="card-label">📊Saldo Mensile</div>
+                <div class="card-value" id="saldoHome">€0.00</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!--RIEPILOGO TASK-->
+        <div class="riepilogo-task">
+          <h3>🎯 I Tuoi Obiettivi</h3>
+          <span class="status-indicator"></span>
+          <span id="taskInScadenza"></span>
+          <div class="task-summary">
+            <!--contatori task-->
+            <div class="task">
+              <div class="task-icon">⚠️</div>
+              <div class="task-count" id="taskUrgenti">0</div>
+              <div class="task-label">Urgenti</div>
+            </div>
+            <div class="task">
+              <div class="task-icon">📅</div>
+              <div class="task-count" id="taskOggi">0</div>
+              <div class="task-label">Per Oggi</div>
+            </div>
+            <div class="task">
+              <div class="task-icon">✅</div>
+              <div class="task-count" id="taskCompletati">0</div>
+              <div class="task-label">Completati</div>
+            </div>
+          </div>
+        </div>
+        <div class="layout-due">
+          <div class="colonna-sinistra">
+            <div class="colonna-azioni">
+              <div class="card-sezione">
+                <h3>🚀 Azioni Rapide</h3>
+                <div class="azioni-grid">
+                  <a href="aggiungi.html" class="azione-card">
+                    <div class="azione-title">💸Aggiungi Spesa</div>
+                  </a>
+                  <a href="aggiungi.html" class="azione-card">
+                    <div class="azione-content">
+                      <div class="azione-title">💰Aggiungi Entrata</div>
+                    </div>
+                  </a>
+                  <a href="aggiungi.html" class="azione-card">
+                    <div class="azione-content">
+                      <div class="azione-title">📋Nuovo Obiettivo</div>
+                    </div>
+                  </a>
+                  <a href="spese.html" class="azione-card">
+                    <div class="azione-content">
+                      <div class="azione-title">📊Analizza Spese</div>
+                    </div>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="colonna-note">
+              <div class="card-sezione">
+                <h3>📝 Note Personali</h3>
+                <div class="note-input-area"> <textarea id="nuovaNota" placeholder="Scrivi una nota rapida... (Ctrl+Enter per salvare)" class="textarea2"></textarea>
+                  <button id="aggiungiNotaBtn" class="btn-principale" style="margin-top: 10px;">
+                    <span class="btn-text">📝Aggiungi Nota</span>
+                  </button>
+                </div>
+                <div id="listaNote" class="lista-note"></div>
+              </div>
+            </div>
+          </div> <div class="colonna-calendario">
+            <div class="card-sezione">
+              <h3>📅 Calendario</h3>   
+              <div class="calendario-pulsanti">
+                <button id="btnIndietro" class="btn-cal">← Precedente</button>
+                <button id="btnOggi" class="btn-cal">Oggi</button>
+                <button id="btnAvanti" class="btn-cal">Successivo →</button>
+              </div>
+              <div id="calendarioIntestazione" class="calendario-intestazione"></div> 
+              <div id="calendario" class="calendario-grid"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>&copy; 2025 MyLife Manager</p>
+    </footer>
+
+    <script src="comune.js"></script>
+    <script src="indexScript.js"></script>
+  </body>
+</html>

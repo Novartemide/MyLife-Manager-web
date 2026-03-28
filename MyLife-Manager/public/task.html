@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gestione Obiettivi</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="header-container">
+        <h1>📊 MyLife Manager</h1>
+        <!-- MENU DESKTOP -->
+        <nav>
+          <ul>
+            <li><a href="index.html">🏠 Home</a></li>
+            <li><a href="spese.html">💰 Spese</a></li>
+            <li><a href="task.html">📋 Task</a></li>
+            <li><a href="aggiungi.html">➕ Aggiungi</a></li>
+            <li><a href="#" onclick="logout()">🚪 Logout</a></li>
+          </ul>
+        </nav>
+        <!-- BOTTONE HAMBURGER -->
+        <div class="menu-hamburger">
+          <div class="hamburger-line"></div>
+          <div class="hamburger-line"></div>
+          <div class="hamburger-line"></div>
+        </div>
+      </div>
+      <!-- MENU MOBILE CHE SI APRE -->
+      <nav class="mobile-menu">
+        <ul>
+          <li><a href="index.html">🏠 Home</a></li>
+          <li><a href="spese.html">💰 Spese</a></li>
+          <li><a href="task.html">📋 Task</a></li>
+          <li><a href="aggiungi.html">➕ Aggiungi</a></li>
+          <li><a href="#" onclick="logout()">🚪 Logout</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section class="dashboard-principale">
+        <h2>Lista degli Obiettivi</h2>
+        <!--LISTA TASK-->
+        <div id="listaTask"></div>
+        <!--FORM MODIFICA TASK (NASCOSTO)-->
+        <div id="formModificaTaskContainer" style="display: none;">
+          <!--CARD PRINCIPALE CON FORM -->
+          <div class="card-sezione">
+            <div class="form-header">
+              <h3>✏️ Modifica Obiettivi</h3>
+            </div>
+            <!--FORM-->
+            <form id="formModificaTask" class="formM">
+              <input type="hidden" id="modificaTaskId">
+              <!--titolo -->
+              <label class="labelM">
+                <span>📋Titolo</span>
+              </label>
+              <input type="text" id="modificaTaskTitolo" class="inputM" required />
+              <!-- descrizione -->
+              <label class="labelM">
+                <span>📝Descrizione</span>
+              </label>
+              <textarea id="modificaTaskDescrizione" class="textarea2" rows="3"></textarea>
+              <!-- data e ora scadenza -->
+              <label class="labelM">
+                <span>📅Data Scadenza</span>
+              </label>
+              <input type="datetime-local" id="modificaTaskData" class="inputM" required />
+              <!--priorità -->
+              <label class="labelM">
+                <span>🎯Priorità</span>
+              </label>
+              <select id="modificaTaskPriorita" class="inputM">
+                <option value="bassa">Bassa</option>
+                <option value="media">Media</option>
+                <option value="alta">Alta</option>
+              </select>
+              <!--Campo Ricorrenza -->
+              <label class="labelM">
+                <span>🔄Ricorrenza</span>
+              </label>
+              <select id="modificaTaskRicorrente" class="inputM">
+                <option value="no">Nessuna</option>
+                <option value="giornaliero">Ogni giorno</option>
+                <option value="settimanale">Ogni settimana</option>
+                <option value="mensile">Ogni mese</option>
+                <option value="annuale">Ogni anno</option>
+              </select>
+              <!--pulsanti azione -->
+              <div style="display: flex; gap: 15px; margin-top: 30px;">
+                <button type="submit" class="btn-principale" style="flex: 1;">
+                  <span class="btn-text">✅ Salva Modifiche</span>
+                </button>
+                <button type="button" class="btn-elimina" onclick="document.getElementById('formModificaContainer').style.display='none'">
+                  <span class="btn-text">❌Annulla</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="footer_login">
+      <p>&copy; 2025 MyLife Manager</p>
+    </footer>
+
+    <script src="comune.js"></script>
+    <script src="taskScript.js"></script>
+  </body>
+</html>

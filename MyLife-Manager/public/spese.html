@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard Spese</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="header-container">
+        <h1>📊 MyLife Manager</h1>
+        <!-- MENU DESKTOP -->
+        <nav>
+          <ul>
+            <li><a href="index.html">🏠 Home</a></li>
+            <li><a href="spese.html">💰 Spese</a></li>
+            <li><a href="task.html">📋 Task</a></li>
+            <li><a href="aggiungi.html">➕ Aggiungi</a></li>
+            <li><a href="#" onclick="logout()">🚪 Logout</a></li>
+          </ul>
+        </nav>
+        <!-- BOTTONE HAMBURGER -->
+        <div class="menu-hamburger">
+          <div class="hamburger-line"></div>
+          <div class="hamburger-line"></div>
+          <div class="hamburger-line"></div>
+        </div>
+      </div>
+      <!-- MENU MOBILE CHE SI APRE -->
+      <nav class="mobile-menu">
+        <ul>
+          <li><a href="index.html">🏠 Home</a></li>
+          <li><a href="spese.html">💰 Spese</a></li>
+          <li><a href="task.html">📋 Task</a></li>
+          <li><a href="aggiungi.html">➕ Aggiungi</a></li>
+          <li><a href="#" onclick="logout()">🚪 Logout</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section class="dashboard-principale">
+        <h2>Spese Mensili</h2>
+        <!--SEZIONE FILTRI-->
+        <div id="filtroSpese" class="card-sezione">
+          <div>
+            <h3>📊 Filtri Visualizzazione</h3>
+            <!--badge che mostra i filtri attivi-->
+            <span id="filtroAttivo">Anno 2026</span>
+          </div>
+          <!--filtro per mese-->
+          <label for="filtroMese">
+            <span>📅Mese</span>
+          </label>
+          <select id="filtroMese" class="inputM">
+            <option value="">🔄 Tutti i mesi</option>
+            <option value="0">🗓️ Gennaio</option>
+            <option value="1">🗓️ Febbraio</option>
+            <option value="2">🗓️ Marzo</option>
+            <option value="3">🗓️ Aprile</option>
+            <option value="4">🗓️ Maggio</option>
+            <option value="5">🗓️ Giugno</option>
+            <option value="6">🗓️ Luglio</option>
+            <option value="7">🗓️ Agosto</option>
+            <option value="8">🗓️ Settembre</option>
+            <option value="9">🗓️ Ottobre</option>
+            <option value="10">🗓️ Novembre</option>
+            <option value="11">🗓️ Dicembre</option>
+          </select>
+          <!--filtro per anno-->
+          <label for="filtroAnno">
+            <span>📆Anno</span>
+          </label>
+          <input type="number" id="filtroAnno" class="inputM" value="2026" placeholder="2026" min="2000" max="2100" />
+          <!--pulsante applica filtri-->
+          <button id="applicaFiltro" class="btn-principale">
+            <span class="btn-text">🔍Applica Filtri</span>
+          </button>
+        </div>
+
+        <!--GRAFICO-->
+        <div id="graficoControlli" class="card-sezione">
+          <div class="controlli-header">
+            <h3>📈 Visualizzazione</h3>
+          </div>
+          <div class="controlli-buttons">
+            <button id="btnBarre" class="btn-grafico active">
+              <span class="btn-text">📊Grafico a Barre</span>
+            </button>
+            <button id="btnTorta" class="btn-grafico">
+              <span class="btn-text">🥧Grafico a Torta</span>
+            </button>
+          </div>
+        </div>
+
+        <!--RIEPILOGO-->
+        <div class="card-sezione">
+          <div id="riepilogoNumerico"></div>
+        </div>
+
+        <!--AREA GRAFICO-->
+        <div class="card-sezione">
+          <div id="graficoSpese" class="grafico-responsive"></div>
+        </div>
+
+        <!-- Sezione Filtri-->
+        <section style="margin:16px 0;">
+          <div class="riga">
+            <div>
+              <h3>📋 Filto per le spese</h3>
+              <label for="fltTipo">Tipo</label>
+              <select id="fltTipo" class="inputM">
+                <option value="">Tutti</option>
+                <option value="spesa">Spese</option>
+                <option value="entrata">Entrate</option>
+              </select>
+            </div>
+            <div>
+              <label for="fltData">Giorno</label>
+              <input type="date" id="fltData" class="inputM">
+            </div>
+            <div>
+              <label for="fltCategoria">Categoria</label>
+              <input type="text" id="fltCategoria" class="inputM" placeholder="es. lavoro, tasse...">
+            </div>
+            <div>
+              <label for="fltImportoConfronto">Importo</label>
+              <div style="display:flex; gap:6px;">
+                <select id="fltImportoConfronto" class="inputM">
+                  <option value="">Tutti</option>
+                  <option value=">=">≥</option>
+                  <option value="<=">≤</option>
+                  <option value="=">=</option>
+                </select>
+                <input type="number" id="fltImportoValore" class="inputM" step="0.01" min="0" placeholder="es. 100.00">
+              </div>
+            </div>
+
+            <div>
+              <label for="fltRicorrente">Ricorrenza</label>
+              <select id="fltRicorrente" class="inputM">
+                <option value="">Tutte</option>
+                <option value="no">Non ricorrenti</option>
+                <option value="giornaliero">Giornaliero</option>
+                <option value="settimanale">Settimanale</option>
+                <option value="mensile">Mensile</option>
+                <option value="annuale">Annuale</option>
+              </select>
+            </div>
+            <button id="btnApplicaFiltri" class="btn-principale">Applica</button>
+            <button id="btnResetFiltri" class="btn-elimina">Reset</button>
+          </div>
+        </section>
+
+        <!--LISTA SPESE CON PAGINAZIONE-->
+        <div style="margin-top: 20px;">
+          <h3>📋 Lista Spese/Entrate</h3>
+          <!--paginazione-->
+          <div class="suggerimento">
+            <p style="margin: 0; color: #2c3e50; font-size: 0.9rem;">
+              <strong>💡 Suggerimento:</strong> Visualizzi massimo 20 voci per pagina. 
+              Usa i controlli qui sotto per navigare tra le pagine.
+              <br><small style="color: #7f8c8d;">
+                🎮 Scorciatoie: <kbd>Ctrl+←/→</kbd> per cambiare pagina, <kbd>Ctrl+i/f</kbd> per prima/ultima pagina
+              </small>
+            </p>
+          </div>
+          
+          <!--container lista con paginazione-->
+          <div id="listaSpese"></div>
+          
+          <!--FORM MODIFICA SPESA-->
+          <div id="formModificaContainer" style="display:none;" >
+            <div class="card-sezione">
+              <div class="form-header">
+                <h3>✏️ Modifica Spesa/Entrata</h3>
+              </div>
+              <!--FORM DINAMICO-->
+              <form id="formModificaSpesa" class="formM">
+                <input type="hidden" name="id" id="modificaId" />              
+                <label class="labelM">
+                  <span>📂Tipo</span>
+                </label>
+                <select name="tipo" id="modificaTipo" class="inputM">
+                  <option value="spesa">💸 Spesa</option>
+                  <option value="entrata">💰 Entrata</option>
+                </select>
+                <!--importo-->
+                <label class="labelM">
+                  <span>💶Importo</span>
+                </label>
+                <input type="number" name="importo" id="modificaImporto" class="inputM" step="0.01" required />
+                <!--categoria-->
+                <label class="labelM">
+                  <span>🏷️Categoria</span>
+                </label>
+                <input type="text" name="categoria" id="modificaCategoria" class="inputM" required />
+                <!--data-->
+                <label class="labelM">
+                  <span>📅Data</span>
+                </label>
+                <input type="date" name="data" id="modificaData" class="inputM" required />
+                <!--descrizione-->
+                <label class="labelM">
+                  <span>📝Descrizione</span>
+                </label>
+                <textarea name="descrizione" id="modificaDescrizione" class="textarea2" rows="3"></textarea>
+                <!-- Campo Ricorrenza -->
+                <label class="labelM">
+                  <span>🔄Ricorrenza</span>
+                </label>
+                <select name="ricorrente" id="modificaRicorrente" class="inputM">
+                  <option value="no">Nessuna</option>
+                  <option value="giornaliero">Ogni giorno</option>
+                  <option value="settimanale">Ogni settimana</option>
+                  <option value="mensile">Ogni mese</option>
+                  <option value="annuale">Ogni anno</option>
+                </select>              
+                <!--pulsanti-->
+                <div style="display: flex; gap: 15px; margin-top: 30px;">
+                  <button type="submit" class="btn-principale" style="flex: 1;">
+                    <span class="btn-text">✅Salva Modifiche</span>
+                  </button>
+                  <button type="button" class="btn-elimina" onclick="document.getElementById('formModificaContainer').style.display='none'">
+                    <span class="btn-text">❌Annulla</span>
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>&copy; 2025 MyLife Manager</p>
+    </footer>
+
+    <script src="comune.js"></script>
+    <script src="speseScript.js"></script>
+  </body>
+</html>

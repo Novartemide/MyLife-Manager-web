@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Accesso - MyLife Manager</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="header-container">
+        <h1>📊 MyLife Manager</h1>
+      </div>
+    </header>
+
+    <main class="login-main">
+      <!--SEZIONE BENVENUTO-->
+      <div class="sezione-benvenuto">
+        <div class="benvenuto-header">
+          <div class="benvenuto-info">
+            <h2>Benvenuto in MyLife Manager</h2>
+          </div>
+        </div>
+      </div>
+      <div class="auth-container">
+        <!--CARD LOGIN-->
+        <div class="auth-card">
+          <h3>Accedi</h3>
+          <p class="auth-subtitle">Bentornato! Inserisci le tue credenziali</p>
+          <!-- form login-->
+          <form id="formLogin" class="formM">
+            <label class="labelM">
+              <span>📧Email</span>
+            </label>
+            <input type="email" name="email" class="inputM" placeholder="la-tua-email@esempio.com" required>
+            <label class="labelM">
+              <span>🔒Password</span>
+            </label>
+            <div class="password-wrapper">
+              <input type="password" name="password" id="passwordLogin" class="inputM" placeholder="La tua password sicura" required>
+              <button type="button" class="pulsante-password" onclick="visibilitaPassword(document.getElementById('passwordLogin'), this)">
+                <span>👁️</span>
+              </button>
+            </div>
+            <!--pulsante-->
+            <button type="submit" class="btn-principale login-btn">
+              <span class="btn-text">🚀Accedi</span>
+            </button>
+          </form>
+        </div>
+
+        <!--CARD REGISTRAZIONE-->
+        <div class="auth-card">
+          <h3>Registrati</h3>
+          <p>Nuovo utente? Crea il tuo account gratuito</p>
+          <!--form registrazione-->
+          <form id="formRegister" class="formM">
+            <label class="labelM">
+              <span>👤Nome</span>
+            </label>
+            <input type="text" name="nome" class="inputM" placeholder="Il tuo nome completo" required>
+            <label class="labelM">
+              <span>📧Email</span>
+            </label>
+            <input type="email" name="email" class="inputM" placeholder="la-tua-email@esempio.com" required>
+            <label class="labelM">
+              <span>📧Conferma Email</span>
+            </label>
+            <input type="email" name="emailConferma" class="inputM" placeholder="Conferma la tua email" required>
+            <label class="labelM">
+              <span>🔒Password</span>
+            </label>
+            <div class="password-wrapper">
+              <input type="password" name="password" id="passwordRegister" class="inputM" placeholder="Crea una password sicura" required>
+                <button type="button" class="pulsante-password" onclick="visibilitaPassword(document.getElementById('passwordRegister'), this)">
+                <span>👁️</span>
+              </button>
+            </div>
+            <label class="labelM">
+              <span>🔒Conferma Password</span>
+            </label>
+            <div class="password-wrapper">
+              <input type="password" name="passwordConferma" id="passwordConferma" class="inputM" placeholder="Conferma la tua password" required>
+                <button type="button" class="pulsante-password" onclick="visibilitaPassword(document.getElementById('passwordConferma'), this)">
+                <span>👁️</span>
+              </button>
+            </div>
+            <button type="submit" class="btn-principale register-btn">
+              <span class="btn-text">🎯Registrati</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </main>
+    <footer id="footer_login">
+      <p>&copy; 2025 MyLife Manager</p>
+    </footer>
+
+    <script src="comune.js"></script>
+    <script src="loginScript.js"></script>
+  </body>
+</html>
